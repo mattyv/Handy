@@ -499,6 +499,10 @@ pub struct AppSettings {
     pub post_process_selected_prompt_id: Option<String>,
     #[serde(default)]
     pub mute_while_recording: bool,
+    /// With `mute_while_recording`, skip the mute when the output is
+    /// headphones (macOS only; elsewhere it always mutes).
+    #[serde(default)]
+    pub mute_only_on_speakers: bool,
     #[serde(default)]
     pub append_trailing_space: bool,
     #[serde(default = "default_app_language")]
@@ -1051,6 +1055,7 @@ pub fn get_default_settings() -> AppSettings {
         post_process_prompts: default_post_process_prompts(),
         post_process_selected_prompt_id: None,
         mute_while_recording: false,
+        mute_only_on_speakers: false,
         append_trailing_space: false,
         app_language: default_app_language(),
         theme: default_theme(),

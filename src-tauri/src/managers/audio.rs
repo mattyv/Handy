@@ -221,6 +221,72 @@ fn get_mute() -> Option<bool> {
     None
 }
 
+/// True when the default output is headphones: Bluetooth, or the built-in
+/// output with headphones plugged in. Unknown counts as speakers, so Handy
+/// mutes as before.
+// ponytail: USB, HDMI and AirPlay count as speakers; add a device list if a USB headset needs it.
+#[cfg(target_os = "macos")]
+fn output_is_headphones() -> bool {
+    use std::ffi::c_void;
+
+    #[repr(C)]
+    struct Address {
+        selector: u32,
+        scope: u32,
+        element: u32,
+    }
+    #[link(name = "CoreAudio", kind = "framework")]
+    extern "C" {
+        fn AudioObjectGetPropertyData(
+            object: u32,
+            address: *const Address,
+            qualifier_size: u32,
+            qualifier: *const c_void,
+            size: *mut u32,
+            data: *mut c_void,
+        ) -> i32;
+    }
+    const fn code(c: &[u8; 4]) -> u32 {
+        u32::from_be_bytes(*c)
+    }
+    fn get(object: u32, selector: &[u8; 4], scope: &[u8; 4]) -> Option<u32> {
+        let address = Address {
+            selector: code(selector),
+            scope: code(scope),
+            element: 0,
+        };
+        let mut value = 0u32;
+        let mut size = std::mem::size_of::<u32>() as u32;
+        // SAFETY: every property read here is a UInt32, and `value` and `size` match it.
+        let status = unsafe {
+            AudioObjectGetPropertyData(
+                object,
+                &address,
+                0,
+                std::ptr::null(),
+                &mut size,
+                &mut value as *mut u32 as *mut c_void,
+            )
+        };
+        (status == 0).then_some(value)
+    }
+
+    const SYSTEM_OBJECT: u32 = 1;
+    let Some(device) = get(SYSTEM_OBJECT, b"dOut", b"glob") else {
+        return false;
+    };
+    match get(device, b"tran", b"glob") {
+        Some(t) if t == code(b"blue") || t == code(b"blea") => true,
+        Some(t) if t == code(b"bltn") => get(device, b"ssrc", b"outp") == Some(code(b"hdpn")),
+        _ => false,
+    }
+}
+
+#[cfg(not(target_os = "macos"))]
+fn output_is_headphones() -> bool {
+    false
+}
+
 /// Restores the system mute state after our forced mute, given the state
 /// captured just before we muted. We only ever need to unmute — and only when
 /// the system was NOT already muted beforehand. If the prior state was muted,
@@ -763,6 +829,10 @@ impl AudioRecordingManager {
     pub fn apply_mute(&self) {
         let settings = get_settings(&self.app_handle);
         if !settings.mute_while_recording {
+            return;
+        }
+        if settings.mute_only_on_speakers && output_is_headphones() {
+            debug!("Mute skipped: output is headphones");
             return;
         }
 
