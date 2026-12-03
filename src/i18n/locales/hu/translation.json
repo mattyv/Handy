@@ -812,6 +812,10 @@
         "label": "Némítás felvétel közben",
         "description": "A rendszerhang némítása a felvétel alatt"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Csak a hangszórók némítása",
+        "description": "Fejhallgatónál a hang szóljon tovább (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Záró szóköz hozzáfűzése",
         "description": "Szóköz hozzáadása a beillesztett átirat után"

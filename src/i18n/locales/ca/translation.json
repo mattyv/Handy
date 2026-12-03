@@ -812,6 +812,10 @@
         "label": "Silencia durant l'enregistrament",
         "description": "Silencia l'àudio del sistema durant l'enregistrament"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Silenciar només els altaveus",
+        "description": "Mantén el so quan la sortida són auriculars (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Afegiu un espai al final",
         "description": "Afegeix un espai après de la transcripció enganxada"

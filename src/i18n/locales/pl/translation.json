@@ -812,6 +812,10 @@
         "label": "Wycisz podczas nagrywania",
         "description": "Wycisz dźwięk systemu podczas nagrywania"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Wyciszaj tylko głośniki",
+        "description": "Nie wyciszaj dźwięku w słuchawkach (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Dodaj spację na końcu",
         "description": "Dodaj spację po wklejonej transkrypcji"

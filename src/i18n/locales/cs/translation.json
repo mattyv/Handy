@@ -812,6 +812,10 @@
         "label": "Ztlumit při nahrávání",
         "description": "Ztlumit systémový zvuk během nahrávání"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Ztlumit jen reproduktory",
+        "description": "Ponechat zvuk, když je výstupem sluchátka (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Přidat koncovou mezeru",
         "description": "Přidat mezeru po vloženém přepisu"

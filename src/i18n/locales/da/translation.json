@@ -812,6 +812,10 @@
         "label": "Mute under optagelse",
         "description": "Sluk for systemlyd under optagelse"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Slå kun højttalere fra",
+        "description": "Behold lyden, når outputtet er hovedtelefoner (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Tilføj efterfølgende mellemrum",
         "description": "Tilføj et mellemrum efter indsat transskription"

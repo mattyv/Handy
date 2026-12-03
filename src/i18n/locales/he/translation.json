@@ -812,6 +812,10 @@
         "label": "השתק בזמן הקלטה",
         "description": "השתק את שמע המערכת בזמן הקלטה"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "השתקת רמקולים בלבד",
+        "description": "להשאיר את הצליל כשהפלט הוא אוזניות (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "הוסף רווח בסוף",
         "description": "הוסף רווח אחרי התמלול המודבק"

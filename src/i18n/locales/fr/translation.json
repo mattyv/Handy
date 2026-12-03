@@ -812,6 +812,10 @@
         "label": "Muet pendant l'enregistrement",
         "description": "Couper le son du système pendant l'enregistrement"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Couper uniquement les haut-parleurs",
+        "description": "Garder le son avec un casque (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Ajouter une espace final",
         "description": "Ajouter une espace après la transcription collée"

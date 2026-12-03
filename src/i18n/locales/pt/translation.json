@@ -812,6 +812,10 @@
         "label": "Silenciar Durante Gravação",
         "description": "Silenciar áudio do sistema durante a gravação"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Silenciar apenas os altifalantes",
+        "description": "Manter o som quando a saída são auscultadores (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Adicionar Espaço Final",
         "description": "Adicionar um espaço após a transcrição colada"

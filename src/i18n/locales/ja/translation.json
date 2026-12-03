@@ -812,6 +812,10 @@
         "label": "録音中にミュート",
         "description": "録音中にシステムオーディオをミュート"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "スピーカーのみミュート",
+        "description": "ヘッドホン使用時は音を消さない (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "末尾にスペースを追加",
         "description": "貼り付けた文字起こしの後にスペースを追加"

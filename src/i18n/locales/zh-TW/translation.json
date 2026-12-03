@@ -812,6 +812,10 @@
         "label": "錄製時靜音",
         "description": "錄製期間靜音系統音訊"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "僅靜音喇叭",
+        "description": "使用耳機時保留聲音 (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "附加尾部空格",
         "description": "在貼上的轉錄後新增空格"

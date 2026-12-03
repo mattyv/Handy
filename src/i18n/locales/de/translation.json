@@ -812,6 +812,10 @@
         "label": "Während Aufnahme stummschalten",
         "description": "Systemaudio während der Aufnahme stummschalten"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Nur Lautsprecher stummschalten",
+        "description": "Ton bei Kopfhörern weiterspielen (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Leerzeichen anhängen",
         "description": "Leerzeichen nach eingefügter Transkription hinzufügen"

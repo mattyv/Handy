@@ -812,6 +812,10 @@
         "label": "Bisukan Saat Merekam",
         "description": "Bisukan audio sistem selama perekaman"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Hanya Bisukan Speaker",
+        "description": "Tetap putar suara saat output berupa headphone (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Tambahkan Spasi di Akhir",
         "description": "Tambahkan spasi setelah transkripsi ditempel"

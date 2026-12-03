@@ -15,15 +15,32 @@ export const MuteWhileRecording: React.FC<MuteWhileRecordingToggleProps> =
 
     const muteEnabled = getSetting("mute_while_recording") ?? false;
 
+    const speakersOnly = getSetting("mute_only_on_speakers") ?? false;
+
     return (
-      <ToggleSwitch
-        checked={muteEnabled}
-        onChange={(enabled) => updateSetting("mute_while_recording", enabled)}
-        isUpdating={isUpdating("mute_while_recording")}
-        label={t("settings.debug.muteWhileRecording.label")}
-        description={t("settings.debug.muteWhileRecording.description")}
-        descriptionMode={descriptionMode}
-        grouped={grouped}
-      />
+      <>
+        <ToggleSwitch
+          checked={muteEnabled}
+          onChange={(enabled) => updateSetting("mute_while_recording", enabled)}
+          isUpdating={isUpdating("mute_while_recording")}
+          label={t("settings.debug.muteWhileRecording.label")}
+          description={t("settings.debug.muteWhileRecording.description")}
+          descriptionMode={descriptionMode}
+          grouped={grouped}
+        />
+        {muteEnabled && (
+          <ToggleSwitch
+            checked={speakersOnly}
+            onChange={(enabled) =>
+              updateSetting("mute_only_on_speakers", enabled)
+            }
+            isUpdating={isUpdating("mute_only_on_speakers")}
+            label={t("settings.debug.muteOnlyOnSpeakers.label")}
+            description={t("settings.debug.muteOnlyOnSpeakers.description")}
+            descriptionMode={descriptionMode}
+            grouped={grouped}
+          />
+        )}
+      </>
     );
   });

@@ -812,6 +812,10 @@
         "label": "Tắt tiếng khi ghi âm",
         "description": "Tắt tiếng âm thanh hệ thống trong khi ghi âm"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Chỉ tắt tiếng loa",
+        "description": "Giữ âm thanh khi dùng tai nghe (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Thêm dấu cách cuối",
         "description": "Thêm một dấu cách sau bản ghi đã dán"

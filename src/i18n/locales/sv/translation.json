@@ -812,6 +812,10 @@
         "label": "Ljudlös under inspelning",
         "description": "Stäng av systemljudet under inspelning"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Stäng bara av högtalare",
+        "description": "Behåll ljudet i hörlurar (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Lägg till avslutande mellanslag",
         "description": "Lägg till ett mellanslag efter klistrad transkription"

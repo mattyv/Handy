@@ -812,6 +812,10 @@
         "label": "كتم الصوت أثناء التسجيل",
         "description": "كتم صوت النظام أثناء التسجيل"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "كتم السماعات الخارجية فقط",
+        "description": "إبقاء الصوت عند استخدام سماعات الرأس (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "إضافة مسافة تابعة",
         "description": "إضافة مسافة بعد التفريغ الملصق"

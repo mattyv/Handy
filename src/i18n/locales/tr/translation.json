@@ -812,6 +812,10 @@
         "label": "Kayıt Sırasında Sessize Al",
         "description": "Kayıt sırasında sistem sesini kapatır"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "Yalnızca hoparlörleri sessize al",
+        "description": "Kulaklıkta sesi açık tut (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "Sonuna Boşluk Ekle",
         "description": "Yapıştırılan transkripsiyondan sonra boşluk ekler"

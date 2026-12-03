@@ -812,6 +812,10 @@
         "label": "녹음 중 음소거",
         "description": "녹음 중 시스템 오디오 음소거"
       },
+      "muteOnlyOnSpeakers": {
+        "label": "스피커만 음소거",
+        "description": "헤드폰 사용 시 소리 유지 (macOS)"
+      },
       "appendTrailingSpace": {
         "label": "끝 공백 추가",
         "description": "붙여넣은 텍스트 끝에 공백 추가"
