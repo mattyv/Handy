@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "ปิดเสียงเฉพาะลำโพง",
-        "description": "เปิดเสียงไว้เมื่อใช้หูฟัง (macOS)"
+        "description": "เปิดเสียงไว้เมื่อใช้หูฟัง (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "เว้นวรรคต่อท้าย",

@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "스피커만 음소거",
-        "description": "헤드폰 사용 시 소리 유지 (macOS)"
+        "description": "헤드폰 사용 시 소리 유지 (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "끝 공백 추가",

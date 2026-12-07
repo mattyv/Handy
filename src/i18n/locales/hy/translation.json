@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Անջատել միայն բարձրախոսները",
-        "description": "Պահել ձայնը ականջակալների դեպքում (macOS)"
+        "description": "Պահել ձայնը ականջակալների դեպքում (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Ավելացնել բացատ վերջում",

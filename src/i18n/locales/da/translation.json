@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Slå kun højttalere fra",
-        "description": "Behold lyden, når outputtet er hovedtelefoner (macOS)"
+        "description": "Behold lyden, når outputtet er hovedtelefoner (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Tilføj efterfølgende mellemrum",

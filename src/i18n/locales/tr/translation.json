@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Yalnızca hoparlörleri sessize al",
-        "description": "Kulaklıkta sesi açık tut (macOS)"
+        "description": "Kulaklıkta sesi açık tut (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Sonuna Boşluk Ekle",

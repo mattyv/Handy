@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Отключать только динамики",
-        "description": "Не отключать звук в наушниках (macOS)"
+        "description": "Не отключать звук в наушниках (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Добавить пробел",

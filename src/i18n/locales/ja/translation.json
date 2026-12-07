@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "スピーカーのみミュート",
-        "description": "ヘッドホン使用時は音を消さない (macOS)"
+        "description": "ヘッドホン使用時は音を消さない (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "末尾にスペースを追加",

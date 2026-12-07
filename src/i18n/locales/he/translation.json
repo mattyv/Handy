@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "השתקת רמקולים בלבד",
-        "description": "להשאיר את הצליל כשהפלט הוא אוזניות (macOS)"
+        "description": "להשאיר את הצליל כשהפלט הוא אוזניות (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "הוסף רווח בסוף",

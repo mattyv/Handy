@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Chỉ tắt tiếng loa",
-        "description": "Giữ âm thanh khi dùng tai nghe (macOS)"
+        "description": "Giữ âm thanh khi dùng tai nghe (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Thêm dấu cách cuối",

@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Stäng bara av högtalare",
-        "description": "Behåll ljudet i hörlurar (macOS)"
+        "description": "Behåll ljudet i hörlurar (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Lägg till avslutande mellanslag",

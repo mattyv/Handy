@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Ztlumit jen reproduktory",
-        "description": "Ponechat zvuk, když je výstupem sluchátka (macOS)"
+        "description": "Ponechat zvuk, když je výstupem sluchátka (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Přidat koncovou mezeru",

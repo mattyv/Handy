@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Silenciar només els altaveus",
-        "description": "Mantén el so quan la sortida són auriculars (macOS)"
+        "description": "Mantén el so quan la sortida són auriculars (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Afegiu un espai al final",

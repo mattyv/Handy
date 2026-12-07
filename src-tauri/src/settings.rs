@@ -500,7 +500,7 @@ pub struct AppSettings {
     #[serde(default)]
     pub mute_while_recording: bool,
     /// With `mute_while_recording`, skip the mute when the output is
-    /// headphones (macOS only; elsewhere it always mutes).
+    /// headphones (macOS and Linux; elsewhere it always mutes).
     #[serde(default)]
     pub mute_only_on_speakers: bool,
     #[serde(default)]

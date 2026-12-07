@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Nur Lautsprecher stummschalten",
-        "description": "Ton bei Kopfhörern weiterspielen (macOS)"
+        "description": "Ton bei Kopfhörern weiterspielen (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Leerzeichen anhängen",

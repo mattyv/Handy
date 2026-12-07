@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Silenciar solo los altavoces",
-        "description": "Mantener el sonido cuando la salida son auriculares (macOS)"
+        "description": "Mantener el sonido cuando la salida son auriculares (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Agregar espacio final",

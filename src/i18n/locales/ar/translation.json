@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "كتم السماعات الخارجية فقط",
-        "description": "إبقاء الصوت عند استخدام سماعات الرأس (macOS)"
+        "description": "إبقاء الصوت عند استخدام سماعات الرأس (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "إضافة مسافة تابعة",

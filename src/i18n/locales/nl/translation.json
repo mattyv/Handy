@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Alleen luidsprekers dempen",
-        "description": "Geluid laten spelen bij een koptelefoon (macOS)"
+        "description": "Geluid laten spelen bij een koptelefoon (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Spatie achteraan toevoegen",

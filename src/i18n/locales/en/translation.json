@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Only Mute Speakers",
-        "description": "Keep sound playing when the output is headphones (macOS)"
+        "description": "Keep sound playing when the output is headphones (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Append Trailing Space",

@@ -282,7 +282,12 @@ fn output_is_headphones() -> bool {
     }
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "linux")]
+fn output_is_headphones() -> bool {
+    super::headphones::default_output_is_headphones()
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
 fn output_is_headphones() -> bool {
     false
 }

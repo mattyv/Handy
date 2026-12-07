@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Silenzia solo gli altoparlanti",
-        "description": "Mantieni l'audio con le cuffie (macOS)"
+        "description": "Mantieni l'audio con le cuffie (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Aggiungi Spazio Finale",

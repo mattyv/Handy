@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Заглушаване само на високоговорителите",
-        "description": "Звукът продължава при слушалки (macOS)"
+        "description": "Звукът продължава при слушалки (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Интервал в края",

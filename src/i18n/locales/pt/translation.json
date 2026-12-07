@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Silenciar apenas os altifalantes",
-        "description": "Manter o som quando a saída são auscultadores (macOS)"
+        "description": "Manter o som quando a saída são auscultadores (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Adicionar Espaço Final",

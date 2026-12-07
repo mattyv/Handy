@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Вимикати лише динаміки",
-        "description": "Не вимикати звук у навушниках (macOS)"
+        "description": "Не вимикати звук у навушниках (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Додавати пробіл в кінці",

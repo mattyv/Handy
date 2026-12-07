@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "仅静音扬声器",
-        "description": "使用耳机时保持声音 (macOS)"
+        "description": "使用耳机时保持声音 (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "追加尾部空格",

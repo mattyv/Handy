@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "स्पिकर मात्र म्युट गर्नुहोस्",
-        "description": "हेडफोनमा आवाज चालु राख्नुहोस् (macOS)"
+        "description": "हेडफोनमा आवाज चालु राख्नुहोस् (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "अन्त्यमा खाली ठाउँ थप्नुहोस्",

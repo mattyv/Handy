@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Couper uniquement les haut-parleurs",
-        "description": "Garder le son avec un casque (macOS)"
+        "description": "Garder le son avec un casque (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Ajouter une espace final",

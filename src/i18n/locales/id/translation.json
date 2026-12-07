@@ -814,7 +814,7 @@
       },
       "muteOnlyOnSpeakers": {
         "label": "Hanya Bisukan Speaker",
-        "description": "Tetap putar suara saat output berupa headphone (macOS)"
+        "description": "Tetap putar suara saat output berupa headphone (macOS / Linux)"
       },
       "appendTrailingSpace": {
         "label": "Tambahkan Spasi di Akhir",
