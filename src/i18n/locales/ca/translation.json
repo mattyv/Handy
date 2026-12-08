@@ -812,6 +812,14 @@
         "label": "Silencia durant l'enregistrament",
         "description": "Silencia l'àudio del sistema durant l'enregistrament"
       },
+      "duckHeadphones": {
+        "label": "Redueix el volum dels auriculars",
+        "description": "Redueix la sortida predeterminada dels auriculars durant la gravació (macOS o Linux amb PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "Volum dels auriculars durant la gravació",
+        "description": "Percentatge del volum actual que es manté durant la gravació"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Silenciar només els altaveus",
         "description": "Mantén el so quan la sortida són auriculars (macOS / Linux)"

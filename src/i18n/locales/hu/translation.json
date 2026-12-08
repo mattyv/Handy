@@ -812,6 +812,14 @@
         "label": "Némítás felvétel közben",
         "description": "A rendszerhang némítása a felvétel alatt"
       },
+      "duckHeadphones": {
+        "label": "Fejhallgató hangerejének csökkentése",
+        "description": "Az alapértelmezett fejhallgató-kimenet hangerejének csökkentése felvétel közben (macOS vagy Linux PipeWire-rel)"
+      },
+      "headphoneVolume": {
+        "label": "Fejhallgató hangereje felvétel közben",
+        "description": "Az aktuális hangerő felvétel közben megtartandó százaléka"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Csak a hangszórók némítása",
         "description": "Fejhallgatónál a hang szóljon tovább (macOS / Linux)"

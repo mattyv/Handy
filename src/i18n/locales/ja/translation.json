@@ -812,6 +812,14 @@
         "label": "録音中にミュート",
         "description": "録音中にシステムオーディオをミュート"
       },
+      "duckHeadphones": {
+        "label": "ヘッドホンの音量を下げる",
+        "description": "録音中はデフォルトのヘッドホン出力の音量を下げます（macOS または PipeWire を使用する Linux）"
+      },
+      "headphoneVolume": {
+        "label": "録音中のヘッドホン音量",
+        "description": "録音中に維持する現在の音量の割合"
+      },
       "muteOnlyOnSpeakers": {
         "label": "スピーカーのみミュート",
         "description": "ヘッドホン使用時は音を消さない (macOS / Linux)"

@@ -735,6 +735,8 @@ pub fn run(cli_args: CliArgs) {
             shortcut::resume_all_bindings,
             shortcut::change_mute_while_recording_setting,
             shortcut::change_mute_only_on_speakers_setting,
+            shortcut::change_duck_headphones_while_recording_setting,
+            shortcut::change_headphone_volume_percent_setting,
             shortcut::change_append_trailing_space_setting,
             shortcut::change_lazy_stream_close_setting,
             shortcut::change_vad_enabled_setting,

@@ -812,6 +812,14 @@
         "label": "Silenciar durante la grabación",
         "description": "Silenciar el audio del sistema durante la grabación"
       },
+      "duckHeadphones": {
+        "label": "Reducir volumen de los auriculares",
+        "description": "Reduce la salida predeterminada de los auriculares durante la grabación (macOS o Linux con PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "Volumen de los auriculares durante la grabación",
+        "description": "Porcentaje del volumen actual que se mantiene durante la grabación"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Silenciar solo los altavoces",
         "description": "Mantener el sonido cuando la salida son auriculares (macOS / Linux)"

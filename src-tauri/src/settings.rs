@@ -504,6 +504,13 @@ pub struct AppSettings {
     #[serde(default)]
     pub mute_only_on_speakers: bool,
     #[serde(default)]
+    pub duck_headphones_while_recording: bool,
+    #[serde(
+        default = "default_headphone_volume_percent",
+        deserialize_with = "deserialize_headphone_volume_percent"
+    )]
+    pub headphone_volume_percent: u8,
+    #[serde(default)]
     pub append_trailing_space: bool,
     #[serde(default = "default_app_language")]
     pub app_language: String,
@@ -576,6 +583,22 @@ pub struct AppSettings {
     /// `overlay_position` (position `none` → style `None`).
     #[serde(default = "default_overlay_style")]
     pub overlay_style: OverlayStyle,
+}
+
+fn default_headphone_volume_percent() -> u8 {
+    25
+}
+
+fn deserialize_headphone_volume_percent<'de, D>(deserializer: D) -> Result<u8, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let value = serde_json::Value::deserialize(deserializer)?;
+    Ok(value
+        .as_u64()
+        .filter(|n| *n <= 100)
+        .map(|n| n as u8)
+        .unwrap_or_else(default_headphone_volume_percent))
 }
 
 fn default_model() -> String {
@@ -1056,6 +1079,8 @@ pub fn get_default_settings() -> AppSettings {
         post_process_selected_prompt_id: None,
         mute_while_recording: false,
         mute_only_on_speakers: false,
+        duck_headphones_while_recording: false,
+        headphone_volume_percent: 25,
         append_trailing_space: false,
         app_language: default_app_language(),
         theme: default_theme(),
@@ -1523,6 +1548,28 @@ pub fn get_recording_retention_period(app: &AppHandle) -> RecordingRetentionPeri
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn headphone_ducking_settings_default_and_invalid_values() {
+        for value in [
+            serde_json::json!(101),
+            serde_json::json!(9999),
+            serde_json::json!(-1),
+            serde_json::json!("bad"),
+            serde_json::Value::Null,
+        ] {
+            let settings: super::AppSettings = serde_json::from_value(serde_json::json!({
+                "mute_while_recording": true,
+                "headphone_volume_percent": value
+            }))
+            .unwrap();
+            assert!(settings.mute_while_recording);
+            assert_eq!(settings.headphone_volume_percent, 25);
+        }
+        let settings: super::AppSettings = serde_json::from_value(serde_json::json!({})).unwrap();
+        assert!(!settings.duck_headphones_while_recording);
+        assert_eq!(settings.headphone_volume_percent, 25);
+    }
+
     use super::*;
 
     #[test]

@@ -812,6 +812,14 @@
         "label": "Während Aufnahme stummschalten",
         "description": "Systemaudio während der Aufnahme stummschalten"
       },
+      "duckHeadphones": {
+        "label": "Kopfhörerlautstärke reduzieren",
+        "description": "Die Standard-Kopfhörerausgabe während der Aufnahme leiser stellen (macOS oder Linux mit PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "Kopfhörerlautstärke während der Aufnahme",
+        "description": "Prozentanteil der aktuellen Lautstärke, der während der Aufnahme beibehalten wird"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Nur Lautsprecher stummschalten",
         "description": "Ton bei Kopfhörern weiterspielen (macOS / Linux)"

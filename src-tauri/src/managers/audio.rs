@@ -14,7 +14,7 @@ use crate::utils;
 use handy_recorder::{Channels, EndReason, ErrorKind, Recorder, RecorderConfig, StartError};
 use log::{debug, error, info, trace, warn};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{mpsc, Arc, Mutex};
+use std::sync::{mpsc, Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 use tauri::{Emitter, Manager};
 
@@ -324,10 +324,26 @@ pub enum MicrophoneMode {
 /// exactly as it was. `did_mute` is true while our mute is active; `prev_muted`
 /// is the system mute state captured just before we muted, used to decide
 /// whether to unmute on stop (so a system that was already muted stays muted).
-#[derive(Debug, Default, Clone, Copy)]
+#[derive(Debug, Default)]
 struct MuteState {
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
+    ducking: Option<super::ducking::Ducking>,
     did_mute: bool,
     prev_muted: Option<bool>,
+}
+
+fn current_mute_state<'a>(
+    state: &'a Mutex<MuteState>,
+    generation: &AtomicU64,
+    expected: u64,
+) -> Option<MutexGuard<'a, MuteState>> {
+    let guard = state.lock().unwrap();
+    (generation.load(Ordering::Acquire) == expected).then_some(guard)
+}
+
+fn invalidate_readiness(state: &Mutex<MuteState>, generation: &AtomicU64) {
+    let _guard = state.lock().unwrap();
+    generation.fetch_add(1, Ordering::AcqRel);
 }
 
 /// The persisted microphone preference currently in effect. Clamshell and
@@ -831,23 +847,36 @@ impl AudioRecordingManager {
     /// Applies mute if mute_while_recording is enabled and stream is open.
     /// Snapshots the system's prior mute state first so `remove_mute` can
     /// restore it instead of unconditionally unmuting.
-    pub fn apply_mute(&self) {
+    pub fn apply_mute(&self, generation: u64) {
         let settings = get_settings(&self.app_handle);
         if !settings.mute_while_recording {
             return;
         }
-        if settings.mute_only_on_speakers && output_is_headphones() {
-            debug!("Mute skipped: output is headphones");
-            return;
-        }
 
+        let headphones = settings.mute_only_on_speakers && output_is_headphones();
         // Lock order: is_open before mute_state (matches stop_microphone_stream).
         let is_open = self.is_open.lock().unwrap();
-        let mut mute_guard = self.mute_state.lock().unwrap();
+        let Some(mut mute_guard) =
+            current_mute_state(&self.mute_state, &self.capture_generation, generation)
+        else {
+            return;
+        };
         // Already muted this session — don't re-snapshot, or a duplicate/late
         // apply would overwrite prev_muted with our own forced-muted state and
         // strand audio muted on stop.
         if mute_guard.did_mute {
+            return;
+        }
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
+        if mute_guard.ducking.is_some() {
+            return;
+        }
+        if headphones {
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
+            if *is_open && settings.duck_headphones_while_recording {
+                mute_guard.ducking =
+                    super::ducking::Ducking::apply(settings.headphone_volume_percent);
+            }
             return;
         }
         if *is_open {
@@ -862,6 +891,10 @@ impl AudioRecordingManager {
     /// (a system already muted before recording stays muted).
     pub fn remove_mute(&self) {
         let mut mute_guard = self.mute_state.lock().unwrap();
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
+        if let Some(ducking) = mute_guard.ducking.take() {
+            ducking.restore();
+        }
         if mute_guard.did_mute {
             restore_mute(mute_guard.prev_muted);
             mute_guard.did_mute = false;
@@ -900,6 +933,10 @@ impl AudioRecordingManager {
             // takes the `is_open` lock we are already holding.
             {
                 let mut mute_guard = self.mute_state.lock().unwrap();
+                #[cfg(any(target_os = "linux", target_os = "macos"))]
+                if let Some(ducking) = mute_guard.ducking.take() {
+                    ducking.restore();
+                }
                 if mute_guard.did_mute {
                     restore_mute(mute_guard.prev_muted);
                     mute_guard.did_mute = false;
@@ -923,6 +960,10 @@ impl AudioRecordingManager {
         // flag, which would strand system audio muted.
         {
             let mut mute_guard = self.mute_state.lock().unwrap();
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
+            if let Some(ducking) = mute_guard.ducking.take() {
+                ducking.restore();
+            }
             if mute_guard.did_mute {
                 restore_mute(mute_guard.prev_muted);
                 mute_guard.did_mute = false;
@@ -1001,6 +1042,10 @@ impl AudioRecordingManager {
 
         {
             let mut mute_guard = self.mute_state.lock().unwrap();
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
+            if let Some(ducking) = mute_guard.ducking.take() {
+                ducking.restore();
+            }
             if mute_guard.did_mute {
                 restore_mute(mute_guard.prev_muted);
             }
@@ -1296,7 +1341,9 @@ impl AudioRecordingManager {
     /// Invalidate pending first-sample UI and audio-feedback work immediately.
     /// Called at the beginning of stop, before the slower capture drain starts.
     pub fn invalidate_recording_readiness(&self) {
-        self.capture_generation.fetch_add(1, Ordering::AcqRel);
+        // Synchronize with the last generation check and application of audio
+        // changes, so a late readiness callback cannot apply after stop.
+        invalidate_readiness(&self.mute_state, &self.capture_generation);
     }
 
     pub fn is_recording_readiness_current(&self, generation: u64) -> bool {
@@ -1408,6 +1455,7 @@ impl AudioRecordingManager {
             RecordingState::Recording { .. } => {
                 self.set_state(&mut state, RecordingState::Idle);
                 drop(state);
+                self.remove_mute();
 
                 if let Some(microphone) = self.recorder.lock().unwrap().as_ref() {
                     let _ = self.collect_recording(microphone); // Discard the result
@@ -1435,6 +1483,16 @@ impl AudioRecordingManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn stopped_generation_cannot_apply_late_audio_change() {
+        let state = Mutex::new(MuteState::default());
+        let generation = AtomicU64::new(9);
+        assert!(current_mute_state(&state, &generation, 9).is_some());
+        invalidate_readiness(&state, &generation);
+        assert!(current_mute_state(&state, &generation, 9).is_none());
+        assert!(current_mute_state(&state, &generation, 10).is_some());
+    }
 
     /// A recorder error, without touching a device: the request is rejected
     /// before one is opened.

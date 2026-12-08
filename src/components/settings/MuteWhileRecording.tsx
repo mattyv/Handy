@@ -1,4 +1,6 @@
 import React from "react";
+import { type } from "@tauri-apps/plugin-os";
+import { Slider } from "../ui/Slider";
 import { useTranslation } from "react-i18next";
 import { ToggleSwitch } from "../ui/ToggleSwitch";
 import { useSettings } from "../../hooks/useSettings";
@@ -16,6 +18,7 @@ export const MuteWhileRecording: React.FC<MuteWhileRecordingToggleProps> =
     const muteEnabled = getSetting("mute_while_recording") ?? false;
 
     const speakersOnly = getSetting("mute_only_on_speakers") ?? false;
+    const duck = getSetting("duck_headphones_while_recording") ?? false;
 
     return (
       <>
@@ -40,6 +43,40 @@ export const MuteWhileRecording: React.FC<MuteWhileRecordingToggleProps> =
             descriptionMode={descriptionMode}
             grouped={grouped}
           />
+        )}
+        {(type() === "linux" || type() === "macos") && muteEnabled && speakersOnly && (
+          <>
+            <ToggleSwitch
+              checked={duck}
+              onChange={(enabled) =>
+                updateSetting("duck_headphones_while_recording", enabled)
+              }
+              isUpdating={isUpdating("duck_headphones_while_recording")}
+              label={t("settings.debug.duckHeadphones.label")}
+              description={t("settings.debug.duckHeadphones.description")}
+              descriptionMode={descriptionMode}
+              grouped={grouped}
+            />
+            {duck && (
+              <Slider
+                value={Math.min(
+                  100,
+                  getSetting("headphone_volume_percent") ?? 25,
+                )}
+                onChange={(value) =>
+                  updateSetting("headphone_volume_percent", value)
+                }
+                min={0}
+                max={100}
+                step={1}
+                label={t("settings.debug.headphoneVolume.label")}
+                description={t("settings.debug.headphoneVolume.description")}
+                descriptionMode={descriptionMode}
+                grouped={grouped}
+                formatValue={(value) => `${value}%`}
+              />
+            )}
+          </>
         )}
       </>
     );

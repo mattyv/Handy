@@ -812,6 +812,14 @@
         "label": "Ztlumit při nahrávání",
         "description": "Ztlumit systémový zvuk během nahrávání"
       },
+      "duckHeadphones": {
+        "label": "Snížit hlasitost sluchátek",
+        "description": "Snížit hlasitost výchozího výstupu sluchátek během nahrávání (macOS nebo Linux s PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "Hlasitost sluchátek během nahrávání",
+        "description": "Procento současné hlasitosti, které se má během nahrávání zachovat"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Ztlumit jen reproduktory",
         "description": "Ponechat zvuk, když je výstupem sluchátka (macOS / Linux)"

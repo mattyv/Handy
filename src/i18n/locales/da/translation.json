@@ -812,6 +812,14 @@
         "label": "Mute under optagelse",
         "description": "Sluk for systemlyd under optagelse"
       },
+      "duckHeadphones": {
+        "label": "Sænk lydstyrken i hovedtelefoner",
+        "description": "Sænk lydstyrken på standardoutputtet til hovedtelefoner under optagelse (macOS eller Linux med PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "Lydstyrke i hovedtelefoner under optagelse",
+        "description": "Procentdel af den aktuelle lydstyrke, der bevares under optagelse"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Slå kun højttalere fra",
         "description": "Behold lyden, når outputtet er hovedtelefoner (macOS / Linux)"

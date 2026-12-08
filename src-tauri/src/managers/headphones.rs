@@ -71,9 +71,9 @@ fn pipewire_headphones(snapshot: &Value) -> Option<bool> {
     })?;
     let props = &node["info"]["props"];
     let device = id(&props["device.id"]).and_then(|device_id| {
-        objects.iter().find(|o| {
-            o["type"] == "PipeWire:Interface:Device" && id(&o["id"]) == Some(device_id)
-        })
+        objects
+            .iter()
+            .find(|o| o["type"] == "PipeWire:Interface:Device" && id(&o["id"]) == Some(device_id))
     });
     if let Some(device) = device {
         // Only active Route entries count. EnumRoute includes unplugged and
@@ -150,7 +150,10 @@ mod tests {
             pipewire_headphones(&snapshot("analog-output-speaker")),
             Some(false)
         );
-        assert_eq!(pipewire_headphones(&snapshot("[Out] Headphones")), Some(true));
+        assert_eq!(
+            pipewire_headphones(&snapshot("[Out] Headphones")),
+            Some(true)
+        );
     }
 
     #[test]

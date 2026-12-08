@@ -1400,6 +1400,30 @@ pub fn change_mute_only_on_speakers_setting(app: AppHandle, enabled: bool) -> Re
 
 #[tauri::command]
 #[specta::specta]
+pub fn change_duck_headphones_while_recording_setting(
+    app: AppHandle,
+    enabled: bool,
+) -> Result<(), String> {
+    let mut settings = settings::get_settings(&app);
+    settings.duck_headphones_while_recording = enabled;
+    settings::write_settings(&app, settings);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn change_headphone_volume_percent_setting(app: AppHandle, percent: u8) -> Result<(), String> {
+    if percent > 100 {
+        return Err("Headphone volume must be between 0 and 100".into());
+    }
+    let mut settings = settings::get_settings(&app);
+    settings.headphone_volume_percent = percent;
+    settings::write_settings(&app, settings);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
 pub fn change_append_trailing_space_setting(app: AppHandle, enabled: bool) -> Result<(), String> {
     let mut settings = settings::get_settings(&app);
     settings.append_trailing_space = enabled;

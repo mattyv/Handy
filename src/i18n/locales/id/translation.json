@@ -812,6 +812,14 @@
         "label": "Bisukan Saat Merekam",
         "description": "Bisukan audio sistem selama perekaman"
       },
+      "duckHeadphones": {
+        "label": "Kurangi Volume Headphone",
+        "description": "Kurangi volume keluaran headphone default selama perekaman (macOS atau Linux dengan PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "Volume Headphone Selama Perekaman",
+        "description": "Persentase volume saat ini yang dipertahankan selama perekaman"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Hanya Bisukan Speaker",
         "description": "Tetap putar suara saat output berupa headphone (macOS / Linux)"

@@ -168,6 +168,10 @@ const settingUpdaters: {
     commands.setPostProcessSelectedPrompt(value as string),
   mute_while_recording: (value) =>
     commands.changeMuteWhileRecordingSetting(value as boolean),
+  duck_headphones_while_recording: (value) =>
+    commands.changeDuckHeadphonesWhileRecordingSetting(value as boolean),
+  headphone_volume_percent: (value) =>
+    commands.changeHeadphoneVolumePercentSetting(value as number),
   mute_only_on_speakers: (value) =>
     commands.changeMuteOnlyOnSpeakersSetting(value as boolean),
   append_trailing_space: (value) =>

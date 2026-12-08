@@ -812,6 +812,14 @@
         "label": "녹음 중 음소거",
         "description": "녹음 중 시스템 오디오 음소거"
       },
+      "duckHeadphones": {
+        "label": "헤드폰 음량 줄이기",
+        "description": "녹음 중 기본 헤드폰 출력 음량을 줄입니다 (macOS 또는 PipeWire를 사용하는 Linux)"
+      },
+      "headphoneVolume": {
+        "label": "녹음 중 헤드폰 음량",
+        "description": "녹음 중 유지할 현재 음량의 비율"
+      },
       "muteOnlyOnSpeakers": {
         "label": "스피커만 음소거",
         "description": "헤드폰 사용 시 소리 유지 (macOS / Linux)"

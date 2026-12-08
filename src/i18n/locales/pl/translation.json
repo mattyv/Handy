@@ -812,6 +812,14 @@
         "label": "Wycisz podczas nagrywania",
         "description": "Wycisz dźwięk systemu podczas nagrywania"
       },
+      "duckHeadphones": {
+        "label": "Zmniejsz głośność słuchawek",
+        "description": "Zmniejsz głośność domyślnego wyjścia słuchawkowego podczas nagrywania (macOS lub Linux z PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "Głośność słuchawek podczas nagrywania",
+        "description": "Procent bieżącej głośności zachowywany podczas nagrywania"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Wyciszaj tylko głośniki",
         "description": "Nie wyciszaj dźwięku w słuchawkach (macOS / Linux)"

@@ -812,6 +812,14 @@
         "label": "Kayıt Sırasında Sessize Al",
         "description": "Kayıt sırasında sistem sesini kapatır"
       },
+      "duckHeadphones": {
+        "label": "Kulaklık Sesini Azalt",
+        "description": "Kayıt sırasında varsayılan kulaklık çıkışının sesini azalt (macOS veya PipeWire ile Linux)"
+      },
+      "headphoneVolume": {
+        "label": "Kayıt Sırasında Kulaklık Sesi",
+        "description": "Kayıt sırasında mevcut ses seviyesinin korunacak yüzdesi"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Yalnızca hoparlörleri sessize al",
         "description": "Kulaklıkta sesi açık tut (macOS / Linux)"

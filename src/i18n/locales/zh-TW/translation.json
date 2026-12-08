@@ -812,6 +812,14 @@
         "label": "錄製時靜音",
         "description": "錄製期間靜音系統音訊"
       },
+      "duckHeadphones": {
+        "label": "降低耳機音量",
+        "description": "錄音時降低預設耳機輸出的音量（macOS 或使用 PipeWire 的 Linux）"
+      },
+      "headphoneVolume": {
+        "label": "錄音時的耳機音量",
+        "description": "錄音時保留的目前音量百分比"
+      },
       "muteOnlyOnSpeakers": {
         "label": "僅靜音喇叭",
         "description": "使用耳機時保留聲音 (macOS / Linux)"

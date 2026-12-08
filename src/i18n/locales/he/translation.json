@@ -812,6 +812,14 @@
         "label": "השתק בזמן הקלטה",
         "description": "השתק את שמע המערכת בזמן הקלטה"
       },
+      "duckHeadphones": {
+        "label": "הנמכת עוצמת האוזניות",
+        "description": "הנמכת פלט האוזניות המוגדר כברירת מחדל בזמן ההקלטה (macOS או Linux עם PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "עוצמת האוזניות בזמן ההקלטה",
+        "description": "אחוז מעוצמת הקול הנוכחית שיישמר בזמן ההקלטה"
+      },
       "muteOnlyOnSpeakers": {
         "label": "השתקת רמקולים בלבד",
         "description": "להשאיר את הצליל כשהפלט הוא אוזניות (macOS / Linux)"

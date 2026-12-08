@@ -812,6 +812,14 @@
         "label": "Muet pendant l'enregistrement",
         "description": "Couper le son du système pendant l'enregistrement"
       },
+      "duckHeadphones": {
+        "label": "Réduire le volume du casque",
+        "description": "Réduire le volume de la sortie casque par défaut pendant l’enregistrement (macOS ou Linux avec PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "Volume du casque pendant l’enregistrement",
+        "description": "Pourcentage du volume actuel à conserver pendant l’enregistrement"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Couper uniquement les haut-parleurs",
         "description": "Garder le son avec un casque (macOS / Linux)"

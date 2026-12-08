@@ -812,6 +812,14 @@
         "label": "Mute While Recording",
         "description": "Mute system audio during recording"
       },
+      "duckHeadphones": {
+        "label": "Reduce Headphone Volume",
+        "description": "Reduce the default headphone output during recording (macOS or Linux with PipeWire)"
+      },
+      "headphoneVolume": {
+        "label": "Headphone Volume During Recording",
+        "description": "Percentage of the current volume to keep during recording"
+      },
       "muteOnlyOnSpeakers": {
         "label": "Only Mute Speakers",
         "description": "Keep sound playing when the output is headphones (macOS / Linux)"
