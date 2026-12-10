@@ -24,6 +24,13 @@ install_handy() {
 }
 
 build_bundle() {
+    if [[ $(uname -s) != Darwin ]]; then
+        echo "This installer requires macOS." >&2
+        return 1
+    fi
+    # Keep CMake and Swift on the SDK belonging to the selected Xcode.
+    SDKROOT=$(xcrun --sdk macosx --show-sdk-path)
+    export SDKROOT CMAKE_OSX_SYSROOT="$SDKROOT"
     bun install --frozen-lockfile
     CMAKE_POLICY_VERSION_MINIMUM=${CMAKE_POLICY_VERSION_MINIMUM:-3.5} \
         bun run tauri build --bundles app --config '{"bundle":{"createUpdaterArtifacts":false}}'

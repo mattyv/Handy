@@ -132,6 +132,7 @@ Resources only need re-copying if they change upstream (new icons, sounds, model
 After setup, run `bun run install:macos` from the repository root. This builds
 and verifies Handy, quits the running copy, installs it in `/Applications`,
 and launches it. The command prints the backup path for the previous app.
+The installer uses the selected Xcode's macOS SDK and skips updater signing.
 
 When an ad-hoc signing identity changes, choose **y** to clear only Handy's
 Accessibility record and grant access again in macOS, **n** to keep existing
