@@ -23,6 +23,10 @@ CMAKE_POLICY_VERSION_MINIMUM=3.5 bun run tauri dev
 # Build for production
 bun run tauri build
 
+# Install a local macOS build. Check for a changed signing identity and
+# confirm with the user before clearing Handy's Accessibility record.
+bun run install:macos
+
 # Frontend only development
 bun run dev        # Start Vite dev server
 bun run build      # Build frontend (TypeScript + Vite)

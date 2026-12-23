@@ -127,6 +127,18 @@ sudo cp -a src-tauri/transcribe-libs/. /usr/lib/Handy/
 
 Resources only need re-copying if they change upstream (new icons, sounds, models, etc.).
 
+## Install a local macOS build
+
+After setup, run `bun run install:macos` from the repository root. This builds
+and verifies Handy, quits the running copy, installs it in `/Applications`,
+and launches it. The command prints the backup path for the previous app.
+
+When an ad-hoc signing identity changes, choose **y** to clear only Handy's
+Accessibility record and grant access again in macOS, **n** to keep existing
+permissions, or **Enter** to cancel before replacing the app. Microphone
+access is left alone. If Handy is already installed and stuck, use the
+Accessibility recovery steps below.
+
 ## Troubleshooting
 
 ### macOS Accessibility remains enabled after a local rebuild
